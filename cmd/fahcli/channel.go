@@ -28,6 +28,9 @@ func (c *ChanCmd) Run(globals *Globals) (err error) {
 		deviceId = c.DeviceId
 		channelId = c.ChannelId
 	}
+	if channelId == "" {
+		return fmt.Errorf("channelId missing: use %s.<channelId> or give it as a second argument", c.DeviceId)
+	}
 
 	var device *fahapi.Device
 	if device, err = api.GetDevice(defaultSysAP, deviceId); err != nil {

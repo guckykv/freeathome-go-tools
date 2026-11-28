@@ -10,6 +10,8 @@
 * The kong struct tags used a syntax `reflect.StructTag` cannot parse, which made `go vet`
   abort for the whole repository and hid real findings.
 * `fahcli` ended the process on a missing config file instead of reporting it.
+* **`fahcli channel`** reported `channel  not found in device X` when no channel was given.
+  It now says what is missing, and the README no longer claims it lists all channels.
 * Both daemons ignored the error the library reports when the SysAP cannot be reached.
 
 ## Added

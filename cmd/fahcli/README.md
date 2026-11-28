@@ -18,7 +18,6 @@ This tool is build on top of the package [guckykv/freeathome-go-fahapi](https://
 
 * List all DeviceIDs: `fahcli device`
 * Show the structure of one given DeviceId: `fahcli device <DeviceId>`
-* List all channels of one device: `fahcli channel <DeviceId>`
 * Show one channel of a device: `fahcli channel <DeviceId>.<ChannelId>` or `fahcli channel <DeviceId> <ChannelId>`
 * Getting the value of one (or more) datapoint(s): `fahcli get <DeviceId>.<ChannelId>.<Datapoint>`
 * Setting the value of one (or more) datapoint(s): `fahcli set <DeviceId>.<ChannelId>.<Datapoint>=<Value>`
