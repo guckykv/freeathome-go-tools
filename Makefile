@@ -5,6 +5,13 @@ TOOLS := fahinflux fahcli fahvswitch sysapprobe
 FAHAPI     := github.com/guckykv/freeathome-go-fahapi
 FAHAPI_DIR := ../freeathome-go-fahapi
 
+# Go adds no .exe for an explicit -o name, and Windows finds a binary only
+# through PATHEXT, so the host builds need the suffix there.
+EXE :=
+ifeq ($(OS),Windows_NT)
+EXE := .exe
+endif
+
 .PHONY: check build test vet fmt fmt-check check-noworkspace smoke \
         all all-pi all-pi64 clean $(TOOLS) \
         $(addsuffix -pi,$(TOOLS)) $(addsuffix -pi64,$(TOOLS))
@@ -56,7 +63,7 @@ all-pi: $(addsuffix -pi,$(TOOLS))
 all-pi64: $(addsuffix -pi64,$(TOOLS))
 
 $(TOOLS):
-	go build -o cmd/$@/$@ ./cmd/$@
+	go build -o cmd/$@/$@$(EXE) ./cmd/$@
 
 # 32-bit Raspberry Pi OS
 $(addsuffix -pi,$(TOOLS)):
@@ -66,5 +73,6 @@ $(addsuffix -pi,$(TOOLS)):
 $(addsuffix -pi64,$(TOOLS)):
 	env GOOS=linux GOARCH=arm64 go build -o cmd/$(patsubst %-pi64,%,$@)/$@ ./cmd/$(patsubst %-pi64,%,$@)
 
+# The suffixless name is what a Windows build left behind before EXE existed.
 clean:
-	rm -f $(foreach t,$(TOOLS),cmd/$(t)/$(t) cmd/$(t)/$(t)-pi cmd/$(t)/$(t)-pi64)
+	rm -f $(foreach t,$(TOOLS),cmd/$(t)/$(t)$(EXE) cmd/$(t)/$(t) cmd/$(t)/$(t)-pi cmd/$(t)/$(t)-pi64)

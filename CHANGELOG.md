@@ -2,6 +2,8 @@
 
 ## Fixed
 
+* `make all` built extensionless Windows binaries: Go adds no `.exe` for an explicit
+  `-o` name, and cmd and PowerShell find a binary only through PATHEXT.
 * **fahvswitch forwarded nothing** unless `-n` was given — including for the invocation its
   own usage text suggests. The device list was only filled in the `-n` branch.
 * **fahinflux** opened and closed an InfluxDB client for every batch, throwing away the
